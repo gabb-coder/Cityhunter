@@ -69,7 +69,7 @@ Everything tunable is in `js/config.js`.
 | `net.hostOfflineHoldSec` | 180 | Match stays paused this long waiting for the host |
 | `net.handover` / `handoverAfterSec` / `backupSec` | true / 45 / 5 | A deputy takes over as host after this long; how often it is sent a backup |
 | `relay.*` | see file | Relay server, when to fall back to it, and how often a relayed player is updated |
-| `reports.*` | see file | Where problem reports go, and limits. Off until the table exists |
+| `reports.*` | see file | Where problem reports go, and limits |
 | `net.reconnectBackoffSec` | 1, 2, 3, 5, 8 | Wait between reconnect attempts |
 | `net.peerServer` | null | `null` = PeerJS cloud, or `{ host, port, path, secure }` for your own PeerServer |
 | `map.tiles.dark` / `map.tiles.sun` | OpenStreetMap | Tile URL, CSS filter and attribution per theme |
@@ -149,7 +149,7 @@ Fixes from a full review of every feature.
 
 - **Relay fallback** (`js/relay.js`): when a phone cannot open a direct link to the host (some mobile networks), its messages go through a hosted WebSocket relay (Supabase Realtime, settings in `CONFIG.relay`). Each relayed player and the host agree a key first (ECDH P-256), and every message is AES-GCM encrypted and numbered, so the relay and anyone guessing a channel name see only ciphertext. A relayed player has no voice chat and gets snapshots every `relay.snapshotSec`. `?relay=off` turns it off, `?relayonly` forces it (testing).
 - **Host handover** (`js/host-handover.js`): one connected player is the deputy and receives a slimmed backup of the match every `net.backupSec` (no positions, pings, routes, PINs, decoys or team chat). If the host is unreachable for `net.handoverAfterSec`, the deputy's phone becomes the host under the same lobby code; prey get new PINs and everyone is pinged afresh. A returning old host finds the code held by someone else and rejoins as a player.
-- **Problem reports to the organisers** (`js/report-send.js`): "Send to the organisers" in the report window, and automatic reports after a failure once the player has agreed (asked once, never mid-match). Reports go to an insert-only table (`CONFIG.reports`). **`reports.enabled` is `false` until that table exists**; the SQL is in `server/reports.sql`.
+- **Problem reports to the organisers** (`js/report-send.js`): "Send to the organisers" in the report window, and automatic reports after a failure once the player has agreed (asked once, never mid-match). Reports go to an insert-only table (`CONFIG.reports`). The table was created from `server/reports.sql` and reports are on since 2.5.1. Read them in the Supabase dashboard (Table Editor, `reports`).
 - With the relay, two WebKit test browsers can play each other, so there is now a multi-phone test on the iPhone engine.
 
 ### Adding a language

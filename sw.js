@@ -12,7 +12,7 @@
 // cache. The page asks for the play zone's tiles to be saved when a match
 // starts (js/tiles.js), and every tile that is viewed is kept as well.
 
-const CACHE = 'cityhunter-shell-v2.5.0';
+const CACHE = 'cityhunter-shell-v2.5.1';
 const TILES = 'cityhunter-tiles-v2';   // v1 held oversized (opaque) entries: it is deleted on activate
 const KEEP_TILES = 800;
 const TILE_PATH = /\/\d+\/\d+\/\d+(@2x)?\.(png|jpe?g|webp)$/;
