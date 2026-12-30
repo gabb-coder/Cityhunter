@@ -9,7 +9,7 @@
 // Replace them with the real values from the original game.
 
 export const CONFIG = {
-  version: '2.5.0',
+  version: '2.5.1',
   protocol: 7,             // bump when host and client messages change shape
 
   // Catch PIN: the host checks the PIN and the hunter-prey distance.
@@ -97,9 +97,9 @@ export const CONFIG = {
 
   // Problem reports sent to the people who run the game (js/report-send.js).
   // The table is insert-only: this public key can add a row and read nothing.
-  // `enabled` stays false until the "reports" table exists in the project.
+  // Rows are read in the Supabase dashboard: Table Editor, reports.
   reports: {
-    enabled: false,
+    enabled: true,
     url: 'https://rdrdbtqqdzppixfuwoxw.supabase.co/rest/v1/reports',
     key: 'sb_publishable_nMPjEm7g5AxpxCGr8RC-Bg_I1tOvzeV',
     maxPerDay: 5,            // per phone
